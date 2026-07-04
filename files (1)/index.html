@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicSense — AI-verified civic &amp; climate reporting</title>
+<meta name="description" content="Report civic and climate issues in seconds. AI verifies, prioritizes, and routes every report to the right department." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">CivicSense</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#officials">For officials</a>
+      <a href="#access">Get access</a>
+    </nav    <div class="header-actions-extra">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+        <svg viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-ghost nav-cta" id="header-cta" href="#workspace-view">Report an issue</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- LANDING VIEW SECTION -->
+  <div id="landing-view" class="view-section active">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Live demo · seeded data</p>
+        <h1>Every pothole, leak,<br>and outage — <span class="hl">routed</span><br>in seconds.</h1>
+        <p class="lede">Citizens report in one screen. AI verifies the issue, scores its priority, and sends it straight to the department that owns it — no login, no guessing which office to call.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-btn-report" href="#workspace-view">Report an issue<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.5 4M12 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-outline" id="hero-btn-dash" href="#workspace-view">View official dashboard</a>
+        </div>
+        <p class="hero-note">No account required to report · anonymous by default</p>
+      </div>
+
+      <div class="hero-visual">
+        <p class="ticket-hint">Tap the ticket — every report gets one</p>
+        <div class="ticket" tabindex="0" role="button" aria-pressed="false" aria-label="Flip report ticket to see AI routing result">
+          <div class="ticket-inner">
+
+            <div class="ticket-face ticket-front">
+              <div class="ticket-row">
+                <span class="ticket-id">CS-104829</span>
+                <span class="badge badge-pending">Awaiting review</span>
+              </div>
+              <div class="ticket-photo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="30" height="30"><path d="M6 14h6l3-4h18l3 4h6v24H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </div>
+              <h3>Waterlogged road, Dharampeth</h3>
+              <p>Standing water outside gate no. 3 since last night's rain. Two-wheelers keep skidding.</p>
+              <div class="ticket-meta">
+                <span>Nagpur · Dharampeth</span>
+                <span>Submitted 6 min ago</span>
+              </div>
+            </div>
+
+            <div class="ticket-face ticket-back">
+              <div class="ticket-row">
+                <span class="ticket-id">CS-104829</span>
+                <span class="badge badge-priority">Priority 8 / 10</span>
+              </div>
+              <dl class="ticket-result">
+                <div><dt>Issue type</dt><dd>Drainage &amp; waterlogging</dd></div>
+                <div><dt>Routed to</dt><dd>Public Works Dept.</dd></div>
+                <div><dt>Why this priority</dt><dd>High foot &amp; vehicle traffic zone, repeat reports in 500m radius</dd></div>
+              </dl>
+              <div class="ticket-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Ticket routed to PWD · SLA 48h
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAT STRIP -->
+    <section class="stat-strip">
+      <div class="wrap stat-grid">
+        <div class="stat"><span class="stat-num" id="stat-routed-count">1,842</span><span class="stat-label">Reports routed</span></div>
+        <div class="stat"><span class="stat-num">4.2 min</span><span class="stat-label">Avg. time to route</span></div>
+        <div class="stat"><span class="stat-num">12</span><span class="stat-label">Departments connected</span></div>
+        <div class="stat"><span class="stat-num" id="stat-resolved-pct">96%</span><span class="stat-label">Correctly classified</span></div>
+      </div>
+      <p class="wrap stat-disclaimer">Sample figures from seeded demo data.</p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <div class="wrap">
+        <p class="section-eyebrow">The process</p>
+        <h2>From report to resolution, in three handoffs</h2>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Report</h3>
+            <p>One screen. Add a photo, a short description, and your location — or let it auto-detect. No account needed.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Verify &amp; route</h3>
+            <p>AI checks for duplicates, classifies the issue, scores its severity, and assigns it to the correct department automatically.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Resolve</h3>
+            <p>Volunteers or officials claim the ticket, act on it, and mark it resolved — visible to everyone on the public map.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section section-alt">
+      <div class="wrap">
+        <p class="section-eyebrow">What's inside</p>
+        <h2>Built for reports that actually get acted on</h2>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>AI verification</h3>
+            <p>Classifies issue type and flags duplicate reports automatically, so the same pothole isn't logged forty times.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2v20M4 8l8-6 8 6M4 16l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Priority scoring</h3>
+            <p>Weighs severity, location density, and repeat reports so the worst problems surface first, not the loudest.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.2" opacity="0.5"/></svg></div>
+            <h3>Public feed &amp; map</h3>
+            <p>Every report is visible on a live map and feed — anyone can see what's open, claimed, or resolved nearby.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <h3>Authority messaging</h3>
+            <p>Generates a ready-to-send, formatted message for the responsible municipal department — no drafting required.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8Zm-7 9a7 7 0 0114 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Volunteer dashboard</h3>
+            <p>Community volunteers claim open reports and mark them resolved, closing the loop even before officials step in.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+            <h3>Privacy-first</h3>
+            <p>Anonymous by default, with location rounding and EXIF stripping — reporting an issue shouldn't expose the reporter.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR OFFICIALS -->
+    <section id="officials" class="section officials">
+      <div class="wrap officials-grid">
+        <div class="officials-copy">
+          <p class="section-eyebrow">For municipal officials</p>
+          <h2>One dashboard, every open issue in your ward.</h2>
+          <p class="lede">See what's breaking down before it becomes a complaint call — sorted by priority, grouped by department, mapped by location.</p>
+          <ul class="checklist">
+            <li>Live heatmap of report density by neighborhood</li>
+            <li>SLA alerts on tickets approaching their deadline</li>
+            <li>Trend charts by issue type, week over week</li>
+          </ul>
+          <a class="btn btn-outline" id="landing-btn-dash-link" href="#workspace-view">Request official access</a>
+        </div>
+
+        <div class="dashboard-mock" aria-hidden="true">
+          <div class="dm-topbar">
+            <span class="dm-dot dm-dot-red"></span><span class="dm-dot dm-dot-amber"></span><span class="dm-dot dm-dot-green"></span>
+            <span class="dm-title">Public Works Dept. — Overview</span>
+          </div>
+          <div class="dm-body">
+            <div class="dm-panel dm-map">
+              <div class="dm-panel-label">Report density</div>
+              <div class="dm-pin" style="top:30%;left:40%"></div>
+              <div class="dm-pin dm-pin-hot" style="top:55%;left:60%"></div>
+              <div class="dm-pin" style="top:65%;left:25%"></div>
+              <div class="dm-pin dm-pin-hot" style="top:40%;left:75%"></div>
+            </div>
+            <div class="dm-panel dm-chart">
+              <div class="dm-panel-label">Reports by type, this week</div>
+              <div class="dm-bars">
+                <span style="height:40%" data-label="Roads"></span>
+                <span style="height:75%" data-label="Water"></span>
+                <span style="height:55%" data-label="Waste"></span>
+                <span style="height:25%" data-label="Lights"></span>
+              </div>
+            </div>
+            <div class="dm-panel dm-list">
+              <div class="dm-panel-label">Needs attention</div>
+              <div class="dm-list-row"><span class="badge badge-priority sm">9</span>Sewage overflow, Ram Nagar</div>
+              <div class="dm-list-row"><span class="badge badge-amber sm">6</span>Streetlight outage, MG Road</div>
+              <div class="dm-list-row"><span class="badge badge-amber sm">5</span>Garbage pileup, Dharampeth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / ACCESS -->
+    <section id="access" class="section cta-section">
+      <div class="wrap cta-inner">
+        <h2>Try it with the demo accounts.</h2>
+        <p class="lede">Reports are anonymous — no login needed to submit one. Volunteer and admin accounts are seeded for exploring the resolution side.</p>
+        <div class="demo-accounts">
+          <div class="demo-account">
+            <span class="demo-role">Volunteer</span>
+            <code>volunteer@civicsense.demo</code>
+            <code>demo123</code>
+          </div>
+          <div class="demo-account">
+            <span class="demo-role">Admin</span>
+            <code>admin@civicsense.demo</code>
+            <code>admin123</code>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="cta-btn-report" href="#workspace-view">Report an issue<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.5 4M12 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-outline" id="cta-btn-dash-link" href="#workspace-view">View official dashboard</a>
+        </div>
+      </div>
+    </section>
+  </div> <!-- Close #landing-view -->
+
+  <!-- WORKSPACE VIEW SECTION -->
+  <div id="workspace-view" class="view-section" style="display: none;">
+    <div class="workspace-container">
+      
+      <!-- SIDEBAR -->
+      <aside class="workspace-sidebar">
+        <div class="workspace-menu">
+          <button class="ws-menu-item active" data-tab="report-tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"></path></svg>
+            Report Issue
+          </button>
+          <button class="ws-menu-item" data-tab="map-tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+            Live Map & Feed
+          </button>
+          <button class="ws-menu-item" data-tab="dashboard-tab" id="dashboard-menu-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            Department Portal
+          </button>
+        </div>
+        
+        <div class="workspace-role-badge">
+          <span class="ws-role-label">Active Workspace</span>
+          <span class="ws-role-val" id="ws-role-indicator">Citizen</span>
+          <button class="btn btn-outline" id="role-logout-btn" style="display: none; padding: 6px 10px; font-size: 11px; margin-top: 8px; width: 100%; text-align: center; justify-content: center;">Log out</button>
+        </div>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <div class="workspace-content">
+        
+        <!-- 1. REPORT ISSUE TAB -->
+        <section id="report-tab" class="ws-tab-content">
+          <h2 class="ws-view-title">Report a Civic Issue</h2>
+          <p class="ws-view-subtitle">CivicSense AI extracts details, routes, and scores priority in real-time.</p>
+          
+          <div class="form-grid">
+            <div class="form-card" style="background: var(--surface); border: 1.5px solid var(--ink); padding: 28px; border-radius: 8px; box-shadow: 4px 4px 0 var(--ink);">
+              <form id="civic-report-form">
+                
+                <div class="form-group">
+                  <span class="form-label">Quick templates</span>
+                  <div class="templates-row">
+                    <button type="button" class="template-chip" data-text="A huge pothole has formed on Dharampeth Main Road right outside Cafe Coffee Day. Vehicles are swerving to avoid it, creating a dangerous accident risk." data-loc="Dharampeth Main Road">Dangerous Pothole</button>
+                    <button type="button" class="template-chip" data-text="Fresh clean water is gushing out of a broken pipe on MG Road near the metro station. It has flooded the pedestrian walkway and is wasting gallons of water." data-loc="MG Road">Broken Water Main</button>
+                    <button type="button" class="template-chip" data-text="A large pile of garbage has been rotting at the corner of Ram Nagar market. Dogs are scattering it, and it smells terrible, blocking the sidewalk." data-loc="Ram Nagar Market">Unattended Garbage Pile</button>
+                    <button type="button" class="template-chip" data-text="The entire street of Civil Lines near the collectorate office has no working streetlights. It is pitch black since last week, making it unsafe for walkers." data-loc="Civil Lines Wards">Streetlight Outage</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="report-desc">Issue description</label>
+                  <textarea class="form-textarea" id="report-desc" rows="4" placeholder="Describe the issue, its location, and why it is urgent..." required></textarea>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 120px; gap: 10px;">
+                  <div>
+                    <label class="form-label" for="report-loc">Location</label>
+                    <input type="text" class="form-input" id="report-loc" placeholder="E.g., Sadar, Residency Road" required>
+                  </div>
+                  <div>
+                    <label class="form-label">&nbsp;</label>
+                    <button type="button" class="btn btn-outline" id="btn-detect-loc" style="width: 100%; height: 50px; justify-content: center;">Locate</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Attach Image (Optional)</label>
+                  <div class="mock-upload-box" id="upload-box">
+                    <div class="upload-icon" id="upload-icon-wrapper">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                      <p style="font-size: 13px; font-weight: 500; margin-top: 8px;">Tap to select or simulate image upload</p>
+                    </div>
+                    <img id="upload-preview" class="upload-preview-img" alt="Uploaded issue preview">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; height: 50px; font-size: 16px;">
+                  Submit to AI Routing Pipeline
+                </button>
+              </form>
+            </div>
+
+            <!-- AI Real-time verification output -->
+            <div class="ai-processing-panel" style="display: flex; flex-direction: column; gap: 24px;">
+              <div class="ai-meters">
+                <h3 style="font-family: var(--font-display); font-size: 20px; text-transform: uppercase; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px;">AI Classification Confidence</h3>
+                
+                <div class="ai-meter-row">
+                  <div class="ai-meter-header">
+                    <span>Public Works (PWD)</span>
+                    <span id="pct-pwd">0%</span>
+                  </div>
+                  <div class="ai-meter-bg"><div class="ai-meter-fill pwd" id="fill-pwd"></div></div>
+                </div>
+                <div class="ai-meter-row">
+                  <div class="ai-meter-header">
+                    <span>Water Board</span>
+                    <span id="pct-water">0%</span>
+                  </div>
+                  <div class="ai-meter-bg"><div class="ai-meter-fill water" id="fill-water"></div></div>
+                </div>
+                <div class="ai-meter-row">
+                  <div class="ai-meter-header">
+                    <span>Sanitation</span>
+                    <span id="pct-sanitation">0%</span>
+                  </div>
+                  <div class="ai-meter-bg"><div class="ai-meter-fill sanitation" id="fill-sanitation"></div></div>
+                </div>
+                <div class="ai-meter-row">
+                  <div class="ai-meter-header">
+                    <span>Electricity Board</span>
+                    <span id="pct-electricity">0%</span>
+                  </div>
+                  <div class="ai-meter-bg"><div class="ai-meter-fill electricity" id="fill-electricity"></div></div>
+                </div>
+              </div>
+
+              <!-- Realtime Analysis Steps -->
+              <div class="ai-meters" id="ai-pipeline-box" style="display: none;">
+                <h3 style="font-family: var(--font-display); font-size: 18px; text-transform: uppercase; margin-bottom: 16px;">AI Routing Pipeline</h3>
+                
+                <div class="ai-processing-step" id="step-1">
+                  <span class="ai-processing-spinner"></span>
+                  <span class="ai-processing-check">✓</span>
+                  <span>Extracting keywords &amp; semantic intent...</span>
+                </div>
+                <div class="ai-processing-step" id="step-2">
+                  <span class="ai-processing-spinner"></span>
+                  <span class="ai-processing-check">✓</span>
+                  <span>Cross-referencing duplicates within 500m...</span>
+                </div>
+                <div class="ai-processing-step" id="step-3">
+                  <span class="ai-processing-spinner"></span>
+                  <span class="ai-processing-check">✓</span>
+                  <span>Routing to department &amp; checking SLA...</span>
+                </div>
+                <div class="ai-processing-step" id="step-4">
+                  <span class="ai-processing-spinner"></span>
+                  <span class="ai-processing-check">✓</span>
+                  <span>Calculating priority score (0-10)...</span>
+                </div>
+              </div>
+
+              <!-- Ticket output card -->
+              <div class="ticket" id="ai-ticket-result" style="display: none; width: 100%; height: auto; cursor: default;">
+                <div class="ticket-inner" style="transform: none; transition: none;">
+                  <div class="ticket-face ticket-back" style="position: static; width: 100%; transform: none; box-shadow: 4px 4px 0 var(--ink); background: var(--surface);">
+                    <div class="ticket-row" style="border-bottom: 1.5px dashed var(--line); padding-bottom: 10px; margin-bottom: 12px;">
+                      <span class="ticket-id" id="res-ticket-id">CS-XXXXXX</span>
+                      <span class="badge badge-priority" id="res-ticket-priority">Priority 0 / 10</span>
+                    </div>
+                    <dl class="ticket-result" style="margin-bottom: 16px; gap: 8px;">
+                      <div><dt>Routed Department</dt><dd id="res-routed-dept">Determining...</dd></div>
+                      <div><dt>Issue Category</dt><dd id="res-category">Analyzing...</dd></div>
+                      <div><dt>SLA Timeline</dt><dd id="res-sla">Determining...</dd></div>
+                      <div><dt>AI Reasoning</dt><dd id="res-reasoning" style="font-size: 13px; font-weight: normal; color: var(--ink-soft); line-height: 1.4;">Analyzing description details...</dd></div>
+                    </dl>
+                    
+                    <div style="border-top: 1.5px dashed var(--line); padding-top: 14px; margin-top: 8px;">
+                      <span class="form-label" style="margin-bottom: 6px;">AI Generated Official Mail</span>
+                      <textarea class="form-textarea" id="res-mail-body" rows="4" style="font-size: 11.5px; font-family: var(--font-mono); height: 90px; padding: 8px; background: var(--paper-2);" readonly></textarea>
+                      <button type="button" class="btn btn-outline" id="btn-copy-mail" style="margin-top: 8px; width: 100%; font-size: 12px; padding: 8px 12px; justify-content: center;">
+                        Copy Draft Mail
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. LIVE MAP & FEED TAB -->
+        <section id="map-tab" class="ws-tab-content" style="display: none;">
+          <h2 class="ws-view-title">Live Ward Visualization</h2>
+          <p class="ws-view-subtitle">Interactive map of citizen reports and routing statuses.</p>
+          
+          <div class="map-view-grid">
+            <div class="map-container" id="map-container-box">
+              <svg class="map-svg-element" id="city-map-svg" viewBox="0 0 800 600">
+                <!-- Map contents will be drawn dynamically in JS -->
+              </svg>
+              <!-- Tooltip element -->
+              <div class="map-tooltip" id="map-tooltip-el">
+                <h4 id="tooltip-title">Pothole MG Road</h4>
+                <p id="tooltip-desc">Standing water outside main gate...</p>
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px;">
+                  <span id="tooltip-dept">PWD</span>
+                  <span id="tooltip-priority" style="color:var(--red); font-weight:bold;">9/10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feed Panel -->
+            <div class="feed-panel">
+              <div class="feed-header">
+                <span class="feed-title">Live Activity</span>
+                <span class="badge badge-pending" id="feed-count-badge" style="font-size: 11px;">0 active</span>
+              </div>
+              <div class="feed-filters">
+                <button class="feed-filter-btn active" data-filter="all">All</button>
+                <button class="feed-filter-btn" data-filter="PWD">Roads (PWD)</button>
+                <button class="feed-filter-btn" data-filter="Water Board">Water</button>
+                <button class="feed-filter-btn" data-filter="Sanitation">Waste</button>
+                <button class="feed-filter-btn" data-filter="Electricity Board">Lights</button>
+              </div>
+              <div class="feed-list" id="live-feed-list">
+                <!-- Cards will be populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DEPARTMENT / RESOLUTION TAB -->
+        <section id="dashboard-tab" class="ws-tab-content" style="display: none;">
+          
+          <!-- Access login view -->
+          <div id="dashboard-login-view" class="login-overlay">
+            <h2 style="font-family: var(--font-display); font-size: 28px; text-transform: uppercase; margin-bottom: 8px;">Official Portal</h2>
+            <p style="text-align: center; color: var(--ink-soft); font-size: 14px; margin-bottom: 24px;">Sign in to claim tickets, dispatch crews, and view administrative analytics.</p>
+            
+            <div class="login-demo-help">
+              <p style="font-weight: 600; margin-bottom: 6px;">Tap a role to auto-fill details:</p>
+              <button type="button" class="demo-badge-click" id="btn-autofill-volunteer">Volunteer Account</button>
+              <button type="button" class="demo-badge-click" id="btn-autofill-admin">Admin Account</button>
+            </div>
+
+            <form id="dashboard-login-form" style="width: 100%;">
+              <div class="form-group">
+                <label class="form-label" for="login-email">Email Address</label>
+                <input type="email" class="form-input" id="login-email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="login-pass">Password</label>
+                <input type="password" class="form-input" id="login-pass" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; height: 46px;">
+                Enter Dashboard
+              </button>
+            </form>
+          </div>
+
+          <!-- Logged in dashboard view -->
+          <div id="dashboard-portal-view" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <div>
+                <h2 class="ws-view-title" id="portal-title">Department Dashboard</h2>
+                <p class="ws-view-subtitle" id="portal-subtitle">Welcome back. Monitoring Nagpur Ward 4.</p>
+              </div>
+            </div>
+
+            <!-- Stats row -->
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-header">Total Routed</div>
+                <div class="metric-val" id="metric-total-routed">0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">Claimed Tickets</div>
+                <div class="metric-val" id="metric-claimed">0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">Resolved Issues</div>
+                <div class="metric-val" style="color: var(--green);" id="metric-resolved">0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">Avg SLA Time</div>
+                <div class="metric-val" style="color: var(--amber);" id="metric-sla">4.2h</div>
+              </div>
+            </div>
+
+            <div class="control-grid">
+              <!-- Ticket queue -->
+              <div class="ticket-control-panel">
+                <h3 style="font-family: var(--font-display); font-size: 22px; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px;">Active Claims Queue</h3>
+                
+                <div class="feed-filters" style="border: none; padding: 0 0 12px; background: none;">
+                  <button class="feed-filter-btn active" id="filter-queue-all" data-queue-filter="all">All Queue</button>
+                  <button class="feed-filter-btn" id="filter-queue-unclaimed" data-queue-filter="unclaimed">Unclaimed</button>
+                  <button class="feed-filter-btn" id="filter-queue-myclaims" data-queue-filter="myclaims">My Claims</button>
+                </div>
+
+                <div class="feed-list" id="queue-list" style="height: 380px;">
+                  <!-- Queue items injected by JS -->
+                </div>
+              </div>
+
+              <!-- Ticket details & Action Panel -->
+              <div class="ticket-control-panel">
+                <h3 style="font-family: var(--font-display); font-size: 22px; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px;">Resolution Panel</h3>
+                
+                <div id="queue-empty-state" style="text-align: center; color: var(--ink-soft); padding: 40px 20px;">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 12px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <p>Select a ticket from the queue to view details and execute actions.</p>
+                </div>
+
+                <div id="queue-action-state" class="ticket-detail-view" style="display: none;">
+                  <div class="ticket-detail-header">
+                    <span id="detail-ticket-id" style="font-family: var(--font-mono); font-weight: bold; font-size: 14px;">CS-104829</span>
+                    <span class="badge badge-priority" id="detail-ticket-badge">Priority 8/10</span>
+                  </div>
+                  
+                  <div style="margin-bottom: 16px;">
+                    <span class="form-label" style="font-size:10px;">Description</span>
+                    <p id="detail-desc" style="font-size:14px; margin-top: 4px; line-height: 1.4;"></p>
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; border-top: 1.5px dashed var(--line); padding-top: 12px;">
+                    <div>
+                      <span class="form-label" style="font-size:10px;">Location</span>
+                      <p id="detail-loc" style="font-size:13px; font-weight: 500;"></p>
+                    </div>
+                    <div>
+                      <span class="form-label" style="font-size:10px;">Department</span>
+                      <p id="detail-dept" style="font-size:13px; font-weight: 500;"></p>
+                    </div>
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div>
+                      <span class="form-label" style="font-size:10px;">Status</span>
+                      <span id="detail-status" class="badge badge-pending">Pending</span>
+                    </div>
+                    <div>
+                      <span class="form-label" style="font-size:10px;">Claimed By</span>
+                      <p id="detail-claimed-by" style="font-size:13px; font-weight: 500; color: var(--ink-soft);">None</p>
+                    </div>
+                  </div>
+
+                  <div id="detail-actions" style="border-top: 1.5px dashed var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+                    <button class="btn btn-primary" id="btn-action-claim" style="justify-content: center; width: 100%;">Claim Report</button>
+                    
+                    <div id="resolution-notes-box" style="display: none; flex-direction: column; gap: 8px;">
+                      <label class="form-label" for="detail-res-notes" style="font-size: 11px;">Resolution Notes</label>
+                      <textarea class="form-textarea" id="detail-res-notes" rows="2" placeholder="Describe actions taken (e.g. patched pothole, replaced light bulb)..."></textarea>
+                      <button class="btn btn-ghost" id="btn-action-resolve" style="justify-content: center; width: 100%; font-weight: bold; background: var(--green); color: var(--green-ink); border-color: var(--green);">Submit Resolution & Close Ticket</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG Charts block -->
+            <div class="chart-container" style="margin-top: 32px;">
+              <h3 style="font-family: var(--font-display); font-size: 22px; text-transform: uppercase; margin-bottom: 16px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px;">Ward Report Volume by Department</h3>
+              <svg class="chart-svg" id="department-bar-chart" viewBox="0 0 700 200">
+                <!-- Drawn dynamically in JS -->
+              </svg>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="brand footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </span>
+      CivicSense
+    </div>
+    <p class="footer-tag">AI-verified civic &amp; climate reporting for public good.</p>
+    <div class="footer-links">
+      <a href="https://civicsense-qv0i.onrender.com/api/v1/docs" target="_blank" rel="noopener">API docs</a>
+      <a href="LICENSE" target="_blank" rel="noopener">MIT License</a>
+      <a href="https://github.com/kawacukennedy/civicsense" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating AI Assistant Chat Widget -->
+<div class="ai-assistant-widget" id="ai-assistant-widget">
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-header">
+      <div class="ai-chat-title">
+        <span class="ai-chat-status" aria-hidden="true"></span>
+        CivicSense Agent
+      </div>
+      <button class="ai-chat-close" id="ai-chat-close-btn" aria-label="Minimize Chat">&times;</button>
+    </div>
+    <div class="ai-chat-messages" id="ai-chat-messages-container">
+      <!-- Messages dynamically injected -->
+    </div>
+    <div class="ai-chat-input-area">
+      <input type="text" class="ai-chat-input" id="ai-chat-input-el" placeholder="Type complaint or ask questions...">
+      <button type="button" class="ai-chat-send" id="ai-chat-send-btn">Send</button>
+    </div>
+  </div>
+  <button class="ai-assistant-toggle" id="ai-assistant-toggle-btn" aria-label="Open Civic AI Assistant" title="Open Civic AI Assistant">
+    <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </button>
+</div>
+
+<!-- Toast popup container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="app.js"></script>
+<script>
+  // Ticket flip — click/tap and keyboard accessible, no hover dependency
+  const ticket = document.querySelector('.ticket');
+  if (ticket) {
+    const toggle = () => {
+      const flipped = ticket.classList.toggle('is-flipped');
+      ticket.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    };
+    ticket.addEventListener('click', toggle);
+    ticket.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  }
+
+  // Mobile nav toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const siteNav = document.querySelector('.site-nav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      siteNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+</script>
+</body>
+</html>
